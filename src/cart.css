@@ -1,0 +1,19 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap");
+
+/* Sem preflight: o carrinho roda dentro do shell, ao lado de outros MFEs. */
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+
+@theme {
+  --color-ink: #16181d;
+  --color-muted: #5b606b;
+  --color-line: #e3e3de;
+  --color-line-soft: #edede8;
+  --color-control: #d6d6d0;
+  --color-accent: #2348d6;
+  --color-danger: #a33a1a;
+  --color-page: #f5f5f2;
+
+  --font-sans: Inter, system-ui, sans-serif;
+  --font-display: "Space Grotesk", system-ui, sans-serif;
+}

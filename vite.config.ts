@@ -1,5 +1,6 @@
 import { defineConfig, loadEnv } from "vite";
 import react from "@vitejs/plugin-react";
+import tailwindcss from "@tailwindcss/vite";
 import { federation } from "@module-federation/vite";
 
 export default defineConfig(({ mode }) => {
@@ -12,6 +13,7 @@ export default defineConfig(({ mode }) => {
     preview: { port: 3002, cors: true },
     plugins: [
       react(),
+      tailwindcss(),
       federation({
         name: "mfe_store_cart_react",
         filename: "remoteEntry.js",
