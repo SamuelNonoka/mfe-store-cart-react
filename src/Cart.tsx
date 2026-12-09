@@ -1,4 +1,4 @@
-import type { ICartStore } from "@mfe-store/contracts";
+import { CART_EVENTS, type ICartStore } from "@mfe-store/contracts";
 import { useCart } from "./useCart";
 import "./cart.css";
 
@@ -12,6 +12,11 @@ export function Cart({ store }: { store: ICartStore }) {
   const count = items.reduce((sum, i) => sum + i.qty, 0);
   const total = items.reduce((sum, i) => sum + i.price * i.qty, 0);
   const isEmpty = items.length === 0;
+
+  const requestCheckout = () =>
+    window.dispatchEvent(
+      new CustomEvent(CART_EVENTS.checkoutRequested, { detail: { items, total } }),
+    );
 
   return (
     <aside
@@ -74,7 +79,7 @@ export function Cart({ store }: { store: ICartStore }) {
 
       <button
         type="button"
-        onClick={() => store.clear()}
+        onClick={requestCheckout}
         disabled={isEmpty}
         className={`min-h-12 cursor-pointer rounded-xl border-0 bg-ink text-base font-semibold text-white disabled:cursor-not-allowed disabled:opacity-45 ${focusRing}`}
       >

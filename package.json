@@ -10,7 +10,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@mfe-store/contracts": "github:SamuelNonoka/mfe-store-contracts#v1.1.0",
+    "@mfe-store/contracts": "github:SamuelNonoka/mfe-store-contracts#v1.2.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },
